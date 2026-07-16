@@ -1,0 +1,33 @@
+flowchart TB
+    VCC["🔵 +3.3 V rail"]
+    R1["R_pullup<br/>10 kΩ 1%"]
+    TAP["ADC tap"]
+    FSR["R_fsr = FSR-402<br/>Interlink<br/>0-100 N force<br/>按越重 R 越小"]
+    GND["⏚ GND"]
+    ADC["→ MCU ADC<br/>(PA4/PA5/PC4/PC5/PB1)"]
+
+    VCC ==> R1
+    R1 ==> TAP
+    TAP ==> FSR
+    FSR ==> GND
+    TAP -.->|"分壓中點"| ADC
+
+    FORMULA["V_adc = 3.3 × R_fsr / (R_fsr + 10 kΩ)<br/>━━━━━━━━━━━━━━━━━━━━<br/>按壓 : R_fsr &lt; 1 kΩ   →  V_adc &lt; 0.3 V<br/>放開 : R_fsr → ∞      →  V_adc → 3.3 V<br/>━━━━━━━━━━━━━━━━━━━━<br/>5 FSR per hand → 5 ADC channels"]
+
+    ADC -.-> FORMULA
+
+    classDef pwr fill:#ffe0b2,stroke:#e65100,stroke-width:2px
+    classDef r fill:#eaf0f7,stroke:#0b3d91
+    classDef node fill:#fff9c4,stroke:#f9a825
+    classDef sensor fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
+    classDef adc fill:#e1bee7,stroke:#6a1b9a
+    classDef gnd fill:#f5f5f5,stroke:#757575
+    classDef formula fill:#fafafa,stroke:#555,stroke-dasharray: 3 3
+
+    class VCC pwr
+    class R1 r
+    class TAP node
+    class FSR sensor
+    class ADC adc
+    class GND gnd
+    class FORMULA formula

@@ -1,0 +1,61 @@
+flowchart TB
+    PC["🖥️ PC / 筆電<br/>Keil MDK 5.37<br/>m0_hello.py flash<br/>COM3 監聽"]
+
+    subgraph EVB["PM32F407 M4 EVB v1.0 (主控)"]
+        direction TB
+        MCU["Cortex-M4 168 MHz<br/>1 MB Flash / 192 KB SRAM"]
+        WM["WM8978 Audio Codec<br/>I²S2 + I²C1 (板上)"]
+        PTT["SW1 PTT 按鈕<br/>PA0"]
+        LCD["3.5″ LCD<br/>FSMC-8080"]
+        MCU --- WM
+        MCU --- PTT
+        MCU --- LCD
+    end
+
+    PC ==>|"USB Type-C<br/>CH340 auto-ISP<br/>COM3 UART"| EVB
+
+    subgraph FA["前臂 3D 列印盒 (5 馬達 + 5 KXB EVB)"]
+        direction LR
+        K1["KXB #1<br/>PM30225V"]
+        K2["KXB #2<br/>PM30225V"]
+        K3["KXB #3<br/>PM30225V"]
+        K4["KXB #4<br/>PM30225V"]
+        K5["KXB #5<br/>PM30225V"]
+    end
+
+    EVB ==>|"5× PWM 20 kHz<br/>TIM1 CH1-4 + TIM3 CH1<br/>PE9/11/13/14 + PA6"| FA
+
+    subgraph M["5× B1044 BLDC + MA600 Encoder"]
+        direction LR
+        MT1["Motor 1<br/>拇指"]
+        MT2["Motor 2<br/>食指"]
+        MT3["Motor 3<br/>中指"]
+        MT4["Motor 4<br/>無名"]
+        MT5["Motor 5<br/>小指"]
+    end
+
+    FA ==>|"Molex 52745-1297<br/>12-pin 0.5mm FFC<br/>UVW + VDD/GND + SPI"| M
+
+    HAND["🖐️ ORCA-inspired 5-DoF 手掌<br/>3D 列印 / PLA<br/>5 指欠驅動 / 彈簧復位<br/>(選配) 5× FSR 指尖感測"]
+
+    M ==>|"5× Dyneema Ø0.8mm 腱繩<br/>穿手腕軸承"| HAND
+
+    PSU["🔌 AC 110V<br/>↓<br/>12V 5A DC PSU"]
+    DIST["5-way 12V 分電板<br/>terminal block"]
+    PSU ==> DIST
+    DIST -.->|"12V VIN"| FA
+    DIST -.->|"DC 6-12V<br/>JACK1"| EVB
+
+    HP["🎧 耳機"]
+    MIC["🎤 電容麥克風"]
+    EVB -.-> HP
+    EVB -.-> MIC
+
+    classDef psu fill:#ffeccc,stroke:#c98200,stroke-width:2px
+    classDef mcu fill:#eaf0f7,stroke:#0b3d91,stroke-width:2px
+    classDef motor fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px
+    classDef hand fill:#fff4e6,stroke:#e65100,stroke-width:2px
+    class PSU,DIST psu
+    class EVB,MCU,WM,PTT,LCD mcu
+    class K1,K2,K3,K4,K5,MT1,MT2,MT3,MT4,MT5 motor
+    class HAND hand

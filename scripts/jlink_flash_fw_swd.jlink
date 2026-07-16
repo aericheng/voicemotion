@@ -1,0 +1,5 @@
+h
+loadbin <path-to-your-build>\fw_swd.bin, 0x08000000
+r
+g
+q

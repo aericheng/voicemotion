@@ -1,0 +1,9 @@
+h
+mem32 0xE000EDFC 1
+mem32 0xE0001000 1
+mem32 0xE0001004 1
+g
+sleep 100
+h
+mem32 0xE0001004 1
+q

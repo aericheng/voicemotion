@@ -1,0 +1,28 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: voicemotion-kws:latest
+    # NVIDIA GPU access (requires nvidia-container-toolkit in WSL2)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - TF_FORCE_GPU_ALLOW_GROWTH=true
+    volumes:
+      # Mount source for live editing without rebuilding
+      - .:/workspace
+      # Persist model output and logs outside container
+      - ./models:/workspace/models
+      - ./logs:/workspace/logs
+      - ./data:/workspace/data
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    command: /bin/bash

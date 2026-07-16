@@ -1,0 +1,9 @@
+h
+mem32 0x08000000 8
+regs
+g
+sleep 500
+h
+regs
+g
+q

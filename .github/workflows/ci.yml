@@ -1,0 +1,173 @@
+name: CI
+
+# 觸發條件：path filter 避免無謂觸發
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - '*.md'
+      - '.github/workflows/ci.yml'
+      - '.gitattributes'
+      - '.gitignore'
+      - '.githooks/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# 同 ref 的舊 run 自動取消，省 quota
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# 預設權限收緊（GitHub Actions security best practice）
+permissions:
+  contents: read
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Job 1: 結構檢查 + markdown link / image / 大檔監控
+  # 目標：< 30 秒
+  # ---------------------------------------------------------------------------
+  structure:
+    name: docs structure & links
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout (no LFS, fast)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: false   # 純檢查文字結構，不需要 LFS payload
+
+      - name: Verify entry-point files
+        run: |
+          set -e
+          test -f README.md       && echo "✓ README.md"
+          test -f .gitignore      && echo "✓ .gitignore"
+          test -f .gitattributes  && echo "✓ .gitattributes"
+
+      - name: Verify directory structure
+        run: |
+          set -e
+          test -d docs/05_toolchain
+          test -d docs/06_firmware
+          test -d src/controller
+          test -d src/ml
+          test -d tests
+          echo "✓ docs/ + src/ structure intact"
+
+      - name: Check no >50 MB file committed
+        run: |
+          set -e
+          # 此 repo 不使用 LFS；任何 tracked 檔案 > 50 MB 都不該 commit
+          large=$(find . -size +50M -type f \
+            -not -path './.git/*' \
+            -not -path './vendor/*' \
+            -not -path './.github/*' 2>/dev/null || true)
+          if [ -z "$large" ]; then
+            echo "✓ No files > 50 MB"
+            exit 0
+          fi
+          echo "❌ Large files (> 50 MB) detected in tree:"
+          echo "$large"
+          exit 1
+
+      - name: Custom internal markdown link checker (no network)
+        run: |
+          python3 << 'PY'
+          import re, sys
+          from pathlib import Path
+
+          errors = []
+          # Markdown link 樣式: [text](path) — 只關心 ./ ../ 開頭或不帶 protocol
+          link_re = re.compile(r'\[[^\]]*\]\(([^)\s]+)\)')
+
+          # 掃描所有 markdown
+          targets = list(Path("docs").rglob("*.md"))
+          targets += [Path("README.md")]
+          targets += [p for p in Path("src").rglob("*.md") if p.exists()]
+          targets = [p for p in targets if p.exists()]
+
+          checked = 0
+          for md in targets:
+              try:
+                  txt = md.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for m in link_re.finditer(txt):
+                  ref = m.group(1).split('#')[0]   # 去掉 anchor
+                  if not ref:
+                      continue
+                  if ref.startswith(("http://", "https://", "mailto:", "ftp://")):
+                      continue
+                  # 解析相對路徑
+                  if ref.startswith('/'):
+                      target = Path(ref.lstrip('/'))
+                  else:
+                      target = (md.parent / ref).resolve()
+                      try:
+                          target = target.relative_to(Path.cwd().resolve())
+                      except ValueError:
+                          pass
+                  checked += 1
+                  if not Path(target).exists():
+                      errors.append(f"  ✗ {md} → {ref}  (resolved: {target})")
+
+          print(f"Checked {checked} internal links across {len(targets)} markdowns")
+          if errors:
+              print("\nBROKEN LINKS:")
+              for e in errors:
+                  print(e)
+              sys.exit(f"\n{len(errors)} broken link(s)")
+          print("✓ All internal markdown links resolve")
+          PY
+
+      - name: Custom image reference checker
+        run: |
+          python3 << 'PY'
+          import re, sys
+          from pathlib import Path
+
+          img_re = re.compile(r'!\[[^\]]*\]\(([^)\s]+)\)')
+          errors = []
+          checked = 0
+
+          for md in Path("docs").rglob("*.md"):
+              try:
+                  txt = md.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for m in img_re.finditer(txt):
+                  ref = m.group(1)
+                  if ref.startswith(("http://", "https://", "/")):
+                      continue
+                  target = (md.parent / ref).resolve()
+                  checked += 1
+                  if not target.exists():
+                      errors.append(f"  ✗ {md} → {ref}")
+
+          print(f"Checked {checked} image refs")
+          if errors:
+              print("\nBROKEN IMAGES:")
+              for e in errors:
+                  print(e)
+              sys.exit(f"\n{len(errors)} broken image(s)")
+          print("✓ All image references resolve")
+          PY
+
+      - name: Defensive — no obvious secret in tracked files
+        run: |
+          # 只 grep 明顯的 token 樣式，避免 false positive
+          set -e
+          if grep -rE 'ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9]{22}_[A-Za-z0-9]{59}|sk-[A-Za-z0-9]{40,}' \
+             --include='*.md' --include='*.py' --include='*.sh' --include='*.yml' \
+             --exclude-dir='.git' --exclude-dir='vendor' . 2>/dev/null; then
+            echo "❌ Found token-like string in tracked files"
+            exit 1
+          fi
+          echo "✓ No obvious secrets in tracked text files"
+

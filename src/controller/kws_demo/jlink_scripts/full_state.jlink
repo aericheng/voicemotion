@@ -1,0 +1,12 @@
+h
+regs
+mem32 0x20014FC4 0x10
+mem32 0xE000ED28 4
+SetPC 0x080017DC
+WriteReg MSP 0x20030000
+g
+sleep 2000
+h
+regs
+mem32 0x20014FC4 0x10
+q

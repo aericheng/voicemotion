@@ -1,0 +1,30 @@
+flowchart LR
+    AC["🔌 AC 110V 牆插"]
+    PSU["12V 5A DC PSU<br/>60W barrel jack<br/>NT$ 300-500"]
+    BUS["5-way 12V 分電板<br/>terminal block / Wago<br/>NT$ 50-150"]
+
+    AC ==> PSU ==>|"DC 12V barrel<br/>2.1 × 5.5 mm"| BUS
+
+    BUS -->|"12V"| K1["KXB #1 VIN<br/>(5-24V 皆可)"]
+    BUS -->|"12V"| K2["KXB #2 VIN"]
+    BUS -->|"12V"| K3["KXB #3 VIN"]
+    BUS -->|"12V"| K4["KXB #4 VIN"]
+    BUS -->|"12V"| K5["KXB #5 VIN"]
+    BUS -->|"6-12V"| EVB["PM32F407 EVB<br/>JACK1 (auto power path)"]
+
+    K1 & K2 & K3 & K4 & K5 --> MTR["5× B1044 BLDC<br/>0.3A idle / 1.8A stall 峰值"]
+
+    note["⚠ 電流預算<br/>全部空轉: <1 A<br/>全部輕負載: ~1.5 A<br/>五指同時堵轉: 9 A → 5A PSU 會跳電<br/>建議避免 5 指同堵，或升級 10A PSU"]
+
+    BUS -.-> note
+
+    classDef psu fill:#ffe0b2,stroke:#e65100,stroke-width:2px
+    classDef bus fill:#fff9c4,stroke:#f9a825
+    classDef drv fill:#e8f5e9,stroke:#2e7d32
+    classDef mcu fill:#eaf0f7,stroke:#0b3d91
+    classDef note fill:#ffcdd2,stroke:#c62828,stroke-width:1px,stroke-dasharray: 4 4
+    class AC,PSU psu
+    class BUS bus
+    class K1,K2,K3,K4,K5,MTR drv
+    class EVB mcu
+    class note note

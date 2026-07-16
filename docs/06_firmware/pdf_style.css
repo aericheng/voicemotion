@@ -1,0 +1,483 @@
+/* =====================================================================
+ * ORCA-inspired Dexterous Hand — System Wiring Design
+ * Print-ready CSS with professional book-style typography.
+ *
+ * Design principles applied:
+ *   1. Visual hierarchy — display font for H1, text font for body,
+ *      consistent vertical rhythm at 1.55 line-height
+ *   2. Generous margins + clear column (~180 mm) for comfortable reading
+ *   3. Colour-coded callouts (info / tip / warning / critical)
+ *   4. Figure + table captions with explicit numbering style
+ *   5. Running header (document title) + footer (page number)
+ *   6. Zero orphan headings via max-height cap on images
+ *   7. Cover page, executive summary panel, chapter intros
+ * ===================================================================== */
+
+/* ---------- A4 page + running head / page number ---------- */
+@page {
+  size: A4;
+  margin: 22mm 18mm 22mm 18mm;
+
+  @top-right {
+    content: "ORCA-inspired Hand · panjit-voicemotion";
+    font-family: "Microsoft JhengHei", sans-serif;
+    font-size: 8.5pt;
+    color: #999;
+    border-bottom: 0.5pt solid #ddd;
+    padding-bottom: 2pt;
+    vertical-align: bottom;
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Microsoft JhengHei", sans-serif;
+    font-size: 9pt;
+    color: #555;
+    padding-top: 4pt;
+    border-top: 0.5pt solid #ddd;
+  }
+
+  @bottom-left {
+    content: "thc1006 · 2026-04-20 · v3.0";
+    font-family: "Microsoft JhengHei", sans-serif;
+    font-size: 8pt;
+    color: #999;
+    padding-top: 4pt;
+    border-top: 0.5pt solid #ddd;
+  }
+}
+
+@page:first {
+  @top-right { content: none; }
+  @bottom-right { content: none; }
+  @bottom-left { content: none; }
+}
+
+/* Suppress pandoc's auto-generated title block so our custom cover
+   div is the only title. Pandoc emits <header id="title-block-header">
+   with <h1 class="title">, <p class="author">, <p class="date"> by
+   default in --standalone mode. */
+header#title-block-header {
+  display: none;
+}
+
+/* ---------- body typography ---------- */
+body {
+  font-family: "Microsoft JhengHei", "Microsoft YaHei", "Noto Sans CJK TC",
+               "PingFang TC", "Source Han Sans TC", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.6;
+  color: #1f2328;
+  max-width: 180mm;
+  margin: 0 auto;
+  counter-reset: figure table;
+}
+
+p {
+  margin: 6pt 0;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  hyphens: auto;
+}
+
+strong {
+  color: #0b3d91;
+  font-weight: 700;
+}
+
+em {
+  color: #333;
+  font-style: italic;
+}
+
+/* ---------- cover page ---------- */
+/* box-sizing: border-box so padding is counted INSIDE height — prevents
+   overflow onto a blank page 2. */
+.cover {
+  box-sizing: border-box;
+  height: 245mm;
+  padding: 60mm 0 20mm 0;
+  text-align: center;
+  page-break-after: always;
+  page-break-before: avoid;
+}
+
+.cover .codename {
+  font-size: 12pt;
+  letter-spacing: 0.4em;
+  color: #6a6a6a;
+  margin-bottom: 2mm;
+  text-transform: uppercase;
+}
+
+.cover .divider {
+  width: 28mm;
+  border-top: 1.5pt solid #0b3d91;
+  margin: 3mm auto;
+}
+
+.cover h1.cover-title {
+  font-family: "Microsoft JhengHei", Georgia, serif;
+  font-size: 32pt;
+  color: #0b3d91;
+  line-height: 1.25;
+  margin: 4mm 0 2mm 0;
+  border-bottom: none;
+  page-break-before: auto;
+}
+
+.cover .cover-subtitle {
+  font-size: 14pt;
+  color: #555;
+  font-weight: 400;
+  margin-bottom: 6mm;
+}
+
+.cover .stack {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 11pt;
+  color: #444;
+  background: #f6f8fa;
+  padding: 6mm 8mm;
+  border-radius: 4pt;
+  margin: 6mm auto;
+  display: inline-block;
+  letter-spacing: 0.04em;
+}
+
+.cover .meta {
+  font-size: 10pt;
+  color: #6a6a6a;
+  margin-top: 6mm;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- headings ---------- */
+h1 {
+  font-size: 20pt;
+  color: #0b3d91;
+  border-bottom: 2.5pt solid #0b3d91;
+  padding-bottom: 4pt;
+  margin: 0 0 12pt 0;
+  page-break-before: always;
+  page-break-after: avoid;
+  counter-reset: sub2;
+}
+h1:first-of-type { page-break-before: auto; }
+
+h2 {
+  font-size: 14pt;
+  color: #0b3d91;
+  margin: 18pt 0 8pt 0;
+  border-left: 4pt solid #0b3d91;
+  padding-left: 8pt;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 11.5pt;
+  color: #333;
+  margin: 14pt 0 6pt 0;
+  font-weight: 600;
+}
+h3::before {
+  content: "▸ ";
+  color: #0b3d91;
+  font-size: 10pt;
+}
+
+h4 {
+  font-size: 10.5pt;
+  color: #555;
+  margin: 10pt 0 4pt 0;
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* ---------- code ---------- */
+code, pre {
+  font-family: Consolas, "Cascadia Mono", "SF Mono", "Liberation Mono", monospace;
+}
+
+pre {
+  font-size: 8.5pt;
+  line-height: 1.45;
+  background: #f6f8fa;
+  border: 0.5pt solid #d1d5da;
+  border-radius: 3pt;
+  padding: 8pt 10pt;
+  overflow-x: auto;
+  page-break-inside: auto;
+  margin: 8pt 0;
+}
+
+code {
+  font-size: 9pt;
+  background: #f3f4f6;
+  padding: 1pt 4pt;
+  border-radius: 2pt;
+  color: #c7254e;
+}
+pre code { background: transparent; padding: 0; color: inherit; }
+
+/* ---------- images + figure numbering ---------- */
+figure {
+  margin: 10pt auto;
+  text-align: center;
+  page-break-inside: auto;
+  counter-increment: figure;
+}
+
+img {
+  max-width: 100%;
+  /* Cap portrait images so they never take a full page — this is the
+     fix that eliminated orphan-heading blank pages in v3 */
+  max-height: 115mm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 8pt auto 4pt auto;
+  page-break-inside: auto;
+  object-fit: contain;
+  border-radius: 2pt;
+}
+
+/* Specific tweak: wide reference images like EVB silkscreens look
+   small at 115mm cap. Class them separately for larger display. */
+img.silkscreen,
+figure.silkscreen img {
+  max-height: 140mm;
+  max-width: 105%;        /* allow slight margin overflow */
+  margin-left: -2.5%;
+  margin-right: -2.5%;
+}
+
+figcaption {
+  font-size: 9pt;
+  color: #555;
+  text-align: center;
+  margin-top: 2pt;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+figcaption::before {
+  content: "Figure " counter(figure) " — ";
+  font-weight: 600;
+  color: #0b3d91;
+  font-style: normal;
+}
+
+/* Pandoc wraps solitary images in a <p> not <figure>; style that too */
+p > img:only-child {
+  margin: 10pt auto;
+}
+p > img:only-child + em {
+  display: block;
+  font-size: 9pt;
+  color: #555;
+  text-align: center;
+  margin-top: 2pt;
+}
+
+/* ---------- tables ---------- */
+table {
+  border-collapse: collapse;
+  margin: 10pt 0;
+  width: 100%;
+  font-size: 9.5pt;
+  page-break-inside: auto;
+  border-top: 1.5pt solid #0b3d91;
+  border-bottom: 1.5pt solid #0b3d91;
+}
+
+th, td {
+  border: none;
+  border-bottom: 0.5pt solid #e4e7eb;
+  padding: 5pt 8pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead tr { border-bottom: 1pt solid #0b3d91; }
+
+th {
+  background: #eaf0f7;
+  color: #0b3d91;
+  font-weight: 700;
+  border-bottom: 1pt solid #0b3d91 !important;
+}
+
+tr:nth-child(even) td { background: #fbfcfd; }
+
+/* last row no bottom border (gets top-level double border) */
+tbody tr:last-child td { border-bottom: none; }
+
+/* ---------- callout boxes ---------- */
+/* Pandoc's blockquote (default for >) styled as info callout */
+blockquote {
+  margin: 8pt 0;
+  padding: 8pt 14pt 8pt 14pt;
+  border-left: 4pt solid #2563eb;
+  background: #eff6ff;
+  color: #1e3a8a;
+  border-radius: 2pt;
+  page-break-inside: avoid;
+}
+blockquote > p:first-child { margin-top: 0; }
+blockquote > p:last-child { margin-bottom: 0; }
+
+/* Fenced divs: ::: {.warn} … ::: */
+.callout,
+.info, .tip, .warn, .crit {
+  margin: 8pt 0;
+  padding: 8pt 14pt;
+  border-left-width: 4pt;
+  border-left-style: solid;
+  border-radius: 2pt;
+  page-break-inside: avoid;
+}
+
+.info {
+  border-left-color: #2563eb;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+.info::before { content: "ℹ  "; font-weight: 700; }
+
+.tip {
+  border-left-color: #16a34a;
+  background: #f0fdf4;
+  color: #14532d;
+}
+.tip::before { content: "💡  "; font-weight: 700; }
+
+.warn {
+  border-left-color: #d97706;
+  background: #fffbeb;
+  color: #78350f;
+}
+.warn::before { content: "⚠  "; font-weight: 700; }
+
+.crit {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 500;
+}
+.crit::before { content: "🔥  "; font-weight: 700; }
+
+/* ---------- at-a-glance summary panel ---------- */
+.at-glance {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+  margin: 6mm 0 8mm 0;
+  page-break-inside: avoid;
+}
+
+.at-glance .cell {
+  padding: 3mm 4mm;
+  background: #f6f8fa;
+  border-top: 2.5pt solid #0b3d91;
+  border-radius: 2pt;
+  min-height: 18mm;
+}
+
+.at-glance .cell .k {
+  font-size: 8.5pt;
+  color: #777;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.at-glance .cell .v {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #0b3d91;
+  margin-top: 1mm;
+}
+
+/* ---------- links ---------- */
+a {
+  color: #0a58ca;
+  text-decoration: none;
+  border-bottom: 0.5pt dotted #9bbef5;
+}
+a:hover { border-bottom-style: solid; }
+
+/* ---------- lists ---------- */
+ul, ol {
+  margin: 4pt 0;
+  padding-left: 24pt;
+}
+
+ul li::marker { color: #0b3d91; }
+ol li::marker { color: #0b3d91; font-weight: 600; }
+
+li { margin: 1.5pt 0; line-height: 1.55; }
+
+li > input[type="checkbox"] {
+  margin-right: 4pt;
+  transform: scale(1.2);
+}
+
+/* ---------- horizontal rule as decorative divider ---------- */
+hr {
+  border: none;
+  height: 1pt;
+  background: linear-gradient(90deg,
+    transparent 0%, #0b3d91 20%, #0b3d91 80%, transparent 100%);
+  margin: 14pt auto;
+  width: 60%;
+}
+
+/* ---------- table of contents ---------- */
+#TOC {
+  background: #fbfcfd;
+  border: 0.5pt solid #d9e1ea;
+  padding: 8mm 10mm 6mm 10mm;
+  margin: 4mm 0 8mm 0;
+  border-radius: 3pt;
+  page-break-after: always;
+}
+
+#TOC::before {
+  content: "目   錄";
+  font-size: 18pt;
+  font-weight: 700;
+  color: #0b3d91;
+  display: block;
+  margin-bottom: 4mm;
+  letter-spacing: 0.2em;
+  border-bottom: 1pt solid #d9e1ea;
+  padding-bottom: 2mm;
+}
+
+#TOC ul {
+  list-style: none;
+  padding-left: 6mm;
+  margin: 0;
+}
+
+#TOC > ul { padding-left: 0; }
+
+#TOC li { margin: 1.5pt 0; }
+
+#TOC a {
+  color: #333;
+  border-bottom: none;
+}
+#TOC a:hover { color: #0b3d91; }
+
+#TOC > ul > li > a {
+  font-weight: 600;
+  color: #0b3d91;
+  font-size: 11pt;
+}
+
+/* ---------- utility ---------- */
+.pagebreak { page-break-before: always; }
+.nopagebreak { page-break-before: avoid; }
+
+p, li { orphans: 2; widows: 2; }

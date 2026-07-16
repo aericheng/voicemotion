@@ -1,0 +1,17 @@
+h
+mem32 0x40020410 1
+g
+sleep 50
+h
+mem32 0x40020410 1
+g
+sleep 50
+h
+mem32 0x40020410 1
+g
+sleep 50
+h
+mem32 0x40020410 1
+mem32 0x40020c10 1
+g
+q

@@ -1,0 +1,44 @@
+flowchart TB
+    subgraph FOREARM["前臂模組 (固定)"]
+        MOTOR["🔄 B1044 BLDC 馬達軸<br/>齒輪減速 1:125"]
+        SPOOL["PLA 捲輪 / spool<br/>(3D 列印, 纏 2-3 圈)"]
+        MOTOR ==> SPOOL
+    end
+
+    SPOOL ==>|"Dyneema Ø0.8mm<br/>+ CA 膠點固定"| HOLE
+
+    subgraph WRIST["手腕 / 掌內"]
+        HOLE["前臂前端導孔<br/>Ø 2 mm"]
+        BEAR["手腕軸承組<br/>608ZZ Ø 10mm"]
+        GUIDE["掌內導槽"]
+        HOLE ==> BEAR
+        BEAR ==>|"減摩 (滾珠)"| GUIDE
+    end
+
+    subgraph FINGER["手指 3 關節"]
+        direction TB
+        MCP["MCP 關節軸"]
+        PIP["PIP 關節軸"]
+        DIP["DIP 關節軸<br/>(被動連桿)"]
+        TIP["指尖 anchor"]
+        MCP ==>|"拉 → 彎"| PIP
+        PIP ==>|"連動"| DIP
+        DIP ==> TIP
+    end
+
+    GUIDE ==> MCP
+
+    SPRING["🔧 背側復位彈簧<br/>k ≈ 0.5-1 N/mm"]
+    SPRING -.->|"鬆 → 伸直"| TIP
+
+    classDef motor fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    classDef guide fill:#fff9c4,stroke:#f9a825
+    classDef joint fill:#fff4e6,stroke:#e65100
+    classDef spring fill:#ffe0b2,stroke:#f57c00,stroke-dasharray: 4 2
+    classDef tip fill:#e1bee7,stroke:#6a1b9a,stroke-width:2px
+
+    class MOTOR,SPOOL motor
+    class HOLE,BEAR,GUIDE guide
+    class MCP,PIP,DIP joint
+    class TIP tip
+    class SPRING spring

@@ -1,0 +1,21 @@
+# Pin TF to match base image — do NOT change
+# Note: 2.15.1-gpu was removed from Docker Hub (2026-05); both pinned to 2.15.0
+tensorflow==2.15.0
+
+# Audio
+librosa==0.10.2
+soundfile==0.12.1
+audioread==3.0.1
+
+# ML utilities
+numpy==1.26.4
+scipy==1.12.0
+scikit-learn==1.4.2
+
+# Visualisation (for confusion matrix, training curves)
+matplotlib==3.8.4
+seaborn==0.13.2
+
+# Data handling
+pandas==2.2.2
+tqdm==4.66.4

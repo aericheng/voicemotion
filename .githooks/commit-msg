@@ -1,0 +1,50 @@
+#!/bin/sh
+# .githooks/commit-msg
+#
+# Blocks commits whose message carries an AI co-authorship or
+# auto-generation trailer. Convention is documented in
+# .githooks/README.md — commit history stays free of AI attribution so
+# git blame / git log reflect human decisions.
+#
+# Enable once per clone with:
+#     git config core.hooksPath .githooks
+#
+# Emergency bypass (rare, think first):
+#     git commit --no-verify -m "..."
+#
+set -eu
+
+msg="$1"
+
+AI_VENDORS='Claude|Anthropic|Codex|Copilot|ChatGPT|Gemini|OpenAI'
+
+# Two-stage match is deliberate: POSIX ERE does not standardise \b, so a
+# name like "claudelab.com" must not trip the check but "Claude" in a
+# trailer must. Stage 1 narrows to trailer lines; stage 2 checks for the
+# vendor name bounded by non-alnum characters (the portable way).
+if grep -iE '^Co-Authored-By:' "$msg" \
+   | grep -iqE "(^|[^[:alnum:]_])(${AI_VENDORS})([^[:alnum:]_]|\$)"; then
+    printf 'ERROR: commit message contains an AI co-author trailer.\n'
+    printf '       See .githooks/README.md — no AI attribution in commits.\n'
+    printf '       Offending line(s):\n'
+    grep -niE '^Co-Authored-By:' "$msg" | sed 's/^/         /'
+    exit 1
+fi
+
+# Anchored at line start so prose that mentions the pattern (docs,
+# tests, this hook's own description) doesn't trip the check.
+if grep -qiE '^[[:space:]]*(🤖 )?Generated with \[Claude Code\]' "$msg"; then
+    printf 'ERROR: commit message contains a Claude Code generation marker as a trailer.\n'
+    printf '       Offending line(s):\n'
+    grep -niE '^[[:space:]]*(🤖 )?Generated with \[Claude Code\]' "$msg" | sed 's/^/         /'
+    exit 1
+fi
+
+if grep -qiE '^[[:space:]]*🤖 Generated with' "$msg"; then
+    printf 'ERROR: commit message contains an AI generation marker as a trailer.\n'
+    printf '       Offending line(s):\n'
+    grep -niE '^[[:space:]]*🤖 Generated with' "$msg" | sed 's/^/         /'
+    exit 1
+fi
+
+exit 0

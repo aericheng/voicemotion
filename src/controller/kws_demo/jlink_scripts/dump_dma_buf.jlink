@@ -1,0 +1,4 @@
+savebin dma0.bin, 0x2000FB00, 0x100
+savebin dma1.bin, 0x2000FD00, 0x100
+savebin ring_start.bin, 0x20007E00, 0x100
+q

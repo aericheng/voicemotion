@@ -1,0 +1,23 @@
+# Exclude large data and outputs from Docker build context.
+# Without this, 'make build' would try to send GBs of WAV files to the daemon.
+
+# Raw audio (gigabytes — mounted as volume at runtime, not baked into image)
+data/raw/**/*.wav
+
+# Training outputs (also mounted as volumes)
+models/
+logs/
+data/processed/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Git
+.git/
+.gitignore
+
+# Editor
+.vscode/
+*.swp

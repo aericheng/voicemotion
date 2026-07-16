@@ -1,0 +1,146 @@
+# =============================================================================
+# voicemotion（公開發佈版）— Git ignore 規則
+# =============================================================================
+# 設計原則：
+#   - 凡是「從原 zip 可以重建」的東西全部 ignore
+#   - 凡是「人類撰寫的 source / docs」一律保留
+#   - vendor zip 自帶的 build 產物不進 git
+# =============================================================================
+
+# ----- vendor sample 解壓目錄 (從原 zip 可重建，266 MB) -----
+vendor/
+
+# ----- 大檔案 vendor 原始檔 (不進 git，本地自行保留) -----
+PM32F407/PM32F407pack包和例程.zip
+PM32F407/PM32F40x_PM32F41x 用户手册V2.2_中文.pdf
+PM30225V-0401/PM30225V pack包和例程/PM30225 pack包和例程.zip
+PM30225V-0401/PM30225V pack包和例程/PM30225Q_0405B_2R_Example.7z
+PM30225V-0401/PM10225 用戶手冊_Rev.1.0_中文.pdf
+keilc.eml
+
+# ----- /tmp 解壓暫存區 -----
+tmp_extract/
+.tmp/
+
+# ----- 本地 session log / 暫存指標檔 (每次 flash/monitor 都會產生) -----
+/logs/
+.m0_log_path
+
+# ----- Host-side Unity test output (tests/Makefile produces bin/ + .o here) -----
+/tests/build/
+
+# ----- Keil µVision 編譯產物 (隊伍 firmware 也要 ignore) -----
+**/Objects/
+**/Listings/
+**/RTE/_*
+*.uvguix.*
+*.uvopt.bak
+*.uvprojx.bak
+*.dep
+*.crf
+*.d
+*.lnp
+*.htm
+*.lst
+*.map
+*.bin
+*.axf
+*.hex
+*.o
+*.iex
+*.elf
+
+# 例外：Scatter file 是真正的 source code，**必須** commit
+!*.sct
+
+# ----- J-Link 執行紀錄 (但保留 settings) -----
+JLinkLog.txt
+keil-build-viewer.log
+keil-build-viewer-record.txt
+*.scvd
+
+# Auto-generated J-Link command files: kws_demo/Makefile 在 flash-jlink /
+# flash-jlink-halt 動態產生這些 .jlink，跑完用 `@rm -f` 清掉。但 J-Link
+# Commander 中途被 Ctrl-C / timeout 殺掉時 rm 不會跑，殘檔常駐 working tree。
+# 凡是 build 產物層級的 .jlink 一律 ignore；人類維護的 forensic helper 放在
+# kws_demo/jlink_scripts/ 下，那一層不被本規則影響（不以 / 開頭，這條規則
+# 只 match 直接 sibling 路徑下的檔案）。
+src/controller/kws_demo/flash.jlink
+src/controller/kws_demo/flash_halt.jlink
+
+# 例外：JLinkSettings.ini 是隊伍共用設定，要 commit
+!JLinkSettings.ini
+
+# 例外：jlink_scripts/ 底下的人類撰寫 forensic helper 全部要 commit
+!src/controller/kws_demo/jlink_scripts/*.jlink
+
+# ----- IAR 編譯產物 (如果有人用 IAR) -----
+**/Debug/
+**/Release/
+**/settings/
+*.pbd
+*.pbi
+*.pbw
+
+# ----- macOS / Windows 系統檔 -----
+.DS_Store
+.Spotlight-V100/
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ----- Windows / Cygwin / MSYS crash dumps (e.g. bash.exe.stackdump) -----
+*.stackdump
+
+# ----- VS Code / JetBrains 個人設定 -----
+.vscode/
+.idea/
+*.sublime-*
+
+# ----- Python (寫 PDF parser / build script 時會用到) -----
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# ----- 個人私密策略筆記 (不上 git) -----
+PERSONAL_*.md
+_private_*.md
+thc1006_*.md
+
+# intermediate pandoc artefacts we don't want in git
+# (the primary deliverables are the .md + .pdf; .html is regen-able)
+# removed wildcard — user wants standalone HTML shipped alongside PDF
+
+# ML training outputs (src/ml/)
+# NOTE: src/ml/models/ now tracked so laptop can run demo_mic.py / demo_predict.py without retraining
+src/ml/logs/
+src/ml/data/processed/
+src/ml/data/raw/**/*.wav
+!src/ml/data/raw/**/.gitkeep
+
+# ============================================================
+# Public-repo guard（本 repo 是公開發佈版，以下內容一律不進 git）
+# ============================================================
+# 1) 個人語音錄音與訓練資料（重建方法見 docs/07_team/recording_guide.md）
+/makerNTU/
+/recorder_labeled/
+src/ml/data/makerNTU/
+src/ml/data/labeled/
+*.m4a
+
+# 2) 強茂原廠版權物：datasheet PDF、EVB 電路圖、DFP pack、sample zip
+/PM32F407/
+/PM30225V-0401/
+/*.pdf
+/*.csv
+*.pack
+*.PACK
+
+# Claude Code local session settings (per-machine, never commit)
+.claude/
+h10_test*.log
+h10_*.log

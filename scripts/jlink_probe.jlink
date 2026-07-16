@@ -1,0 +1,4 @@
+mem32 0xE000ED00, 1
+mem32 0x1FFFF7E0, 1
+mem32 0x1FFFF7AC, 3
+q

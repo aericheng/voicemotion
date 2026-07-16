@@ -1,0 +1,49 @@
+flowchart LR
+    subgraph P1["✅ 階段 1"]
+        direction TB
+        S1["MCU + 音訊<br/>(不需手掌)"]
+        M0["M0 · Hello UART"]
+        M2["M2 · WM8978 loopback"]
+        S1 --- M0
+        S1 --- M2
+    end
+
+    subgraph P2["🟡 階段 2"]
+        direction TB
+        S2["單馬達閉環<br/>(1 顆 B1044)"]
+        M1["M1 · PWM → 馬達轉"]
+        S2 --- M1
+    end
+
+    subgraph P3["🟡 階段 3"]
+        S3["5 馬達同步<br/>(桌上並排)"]
+    end
+
+    subgraph P4["🟣 階段 4"]
+        S4["ORCA 手掌 + 腱繩"]
+    end
+
+    subgraph P5["🟣 階段 5"]
+        direction TB
+        S5["語音控制整合"]
+        M3["M3 · KWS 推理"]
+        M7["M7 · 端對端"]
+        S5 --- M3
+        S5 --- M7
+    end
+
+    subgraph P6["🟣 階段 6"]
+        direction TB
+        S6["Demo 彩排"]
+        M8["M8 · Demo 彩排"]
+        S6 --- M8
+    end
+
+    P1 ==> P2 ==> P3 ==> P4 ==> P5 ==> P6
+
+    classDef done fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
+    classDef todo fill:#ffe0b2,stroke:#e65100,stroke-width:2px
+    classDef future fill:#e1bee7,stroke:#6a1b9a,stroke-width:2px
+    class S1,M0,M2 done
+    class S2,S3,M1 todo
+    class S4,S5,S6,M3,M7,M8 future

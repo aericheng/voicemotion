@@ -1,0 +1,56 @@
+flowchart LR
+    subgraph MCU["PM32F407 (板上)"]
+        direction TB
+        PB12["PB12 I²S2_WS"]
+        PB13["PB13 I²S2_CK"]
+        PB14["PB14 I²S2_ExtSD (in)"]
+        PB15["PB15 I²S2_SD (out)"]
+        PC6["PC6  I²S2_MCK"]
+        PB8["PB8  I²C1 SCL"]
+        PB9["PB9  I²C1 SDA"]
+    end
+
+    subgraph J["4 顆 2.54 mm 跳線帽"]
+        direction TB
+        J88["J88 閉合"]
+        J93["J93 閉合"]
+        J90["J90 閉合"]
+        J94["J94 閉合"]
+    end
+
+    subgraph WM["WM8978 Audio Codec (板上 U17)"]
+        direction TB
+        W7["Pin 7 LRC (WS)"]
+        W8["Pin 8 BCLK"]
+        W9["Pin 9 ADCDAT"]
+        W10["Pin 10 DACDAT"]
+        W11["Pin 11 MCLK<br/>12.288 MHz"]
+        W16["Pin 16 SCLK<br/>I²C addr 0x1A"]
+        W17["Pin 17 SDIN"]
+    end
+
+    subgraph AUD["外接音訊"]
+        direction TB
+        JACK19["🎤 J19 MIC_JACK<br/>3.5mm 4-pin<br/>(MICBIAS ~2V)"]
+        JACK20["🎧 J20 EAR_JACK<br/>3.5mm TRS"]
+    end
+
+    PB12 --> J88 --> W7
+    PB13 --> J93 --> W8
+    PB14 ---|"direct 無跳線"| W9
+    PB15 --> J90 --> W10
+    PC6  --> J94 --> W11
+    PB8  ---|"R13 100Ω"| W16
+    PB9  ---|"R14 100Ω"| W17
+
+    WM -.->|"LI2/RI2 類比輸入"| JACK19
+    WM -.->|"LO1/RO1 + 100µF 耦合"| JACK20
+
+    classDef mcu fill:#eaf0f7,stroke:#0b3d91
+    classDef jmp fill:#ffe082,stroke:#f57c00,stroke-width:2px
+    classDef wm fill:#e1bee7,stroke:#6a1b9a
+    classDef aud fill:#c8e6c9,stroke:#2e7d32
+    class PB12,PB13,PB14,PB15,PC6,PB8,PB9 mcu
+    class J88,J93,J90,J94 jmp
+    class W7,W8,W9,W10,W11,W16,W17 wm
+    class JACK19,JACK20 aud

@@ -1,0 +1,64 @@
+flowchart TB
+    subgraph TOP["MOLEX 52745-1297 · 12-pin 0.5mm pitch · 馬達 ⇄ KXB EVB"]
+        direction LR
+        subgraph MT["B1044 馬達端"]
+            direction TB
+            M1["Pin 1 — U 相電流 A"]
+            M2["Pin 2 — U (duplicate)"]
+            M3["Pin 3 — V 相電流 B"]
+            M4["Pin 4 — V (duplicate)"]
+            M5["Pin 5 — W 相電流 C"]
+            M6["Pin 6 — W (duplicate)"]
+            M7["Pin 7 — VDD +3V3 encoder"]
+            M8["Pin 8 — GND"]
+            M9["Pin 9 — SCK (SPI)"]
+            M10["Pin 10 — MOSI"]
+            M11["Pin 11 — MISO"]
+            M12["Pin 12 — CSN"]
+        end
+
+        subgraph KX["KXB EVB P2 側"]
+            direction TB
+            K1["U phase out"]
+            K2["U phase out (duplicate)"]
+            K3["V phase out"]
+            K4["V phase out (duplicate)"]
+            K5["W phase out"]
+            K6["W phase out (duplicate)"]
+            K7["+3V3 (encoder only)"]
+            K8["GND"]
+            K9["PM30225 SPI SCK"]
+            K10["PM30225 SPI MOSI"]
+            K11["PM30225 SPI MISO"]
+            K12["PM30225 SPI CS"]
+        end
+
+        M1 --- K1
+        M2 --- K2
+        M3 --- K3
+        M4 --- K4
+        M5 --- K5
+        M6 --- K6
+        M7 --- K7
+        M8 --- K8
+        M9 --- K9
+        M10 --- K10
+        M11 --- K11
+        M12 --- K12
+    end
+
+    WARN["⚠ same-side vs opposite-side<br/>FFC 腳位方向有兩種版本。買錯 → UVW<br/>相線接到 SPI 邏輯腳 → 燒 MA600 編碼器。<br/>SOP：收到馬達後拍兩端 Molex 金屬觸點<br/>方向對照後再下單；建議兩種各 3 條備用。"]
+
+    TOP --> WARN
+
+    classDef phase fill:#ffccbc,stroke:#d84315,stroke-width:2px
+    classDef pwr fill:#fff59d,stroke:#f57c00
+    classDef spi fill:#e1bee7,stroke:#6a1b9a
+    classDef gnd fill:#cfd8dc,stroke:#546e7a
+    classDef warn fill:#ffcdd2,stroke:#c62828,stroke-width:2px
+
+    class M1,M2,M3,M4,M5,M6,K1,K2,K3,K4,K5,K6 phase
+    class M7,K7 pwr
+    class M8,K8 gnd
+    class M9,M10,M11,M12,K9,K10,K11,K12 spi
+    class WARN warn

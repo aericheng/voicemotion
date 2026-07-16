@@ -1,0 +1,8 @@
+SetPC 0x080017DC
+g
+sleep 1500
+h
+regs
+mem32 0xE000ED28 4
+mem32 0x20014FE0 8
+q
