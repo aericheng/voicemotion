@@ -120,7 +120,7 @@ make flash-jlink  # J-Link SWD 燒錄
 
 ## 8. License & 版權注意
 
+- 隊伍自寫內容（`src/`、`tests/`、`docs/`、`proposals/`、`scripts/`）以 **MIT License** 授權，見 [`LICENSE`](./LICENSE)
+- `third_party/` 內元件依各自授權散布（SEGGER RTT license、MIT），不適用本 repo 的 LICENSE
 - 強茂（Panjit/Metawells）的 datasheet / EVB 電路圖 / sample firmware / Keil DFP **皆為原廠版權物，不包含在本 repo**；建置需要的 vendor pack 請向強茂索取後解壓到 `vendor/`（已 gitignore）
 - 語音訓練資料（隊員錄音）屬個人資料，不隨 repo 發佈；重建資料集請照 [`docs/07_team/recording_guide.md`](./docs/07_team/recording_guide.md) 自行收集
-- `third_party/` 內元件依各自授權散布（SEGGER RTT license、MIT）
-- 其餘隊伍自寫內容（`src/`、`tests/`、`docs/`、`proposals/`）版權屬 VoiceMotion 隊伍
