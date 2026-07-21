@@ -13,7 +13,7 @@
 pip install --user sounddevice scipy
 sudo apt install libportaudio2      # Linux 才需要
 
-# 2. 走完你被分配的單字
+# 2. 走完你被分配的單字（下列 CLI 為團隊私有 repo 工具，未隨本公開版釋出，指令僅供規格參考）
 cd <repo-root>
 PYTHONPATH=scripts python3 -m training.record \
     --speaker s1 --output data/recordings
@@ -77,7 +77,7 @@ pip install --user sounddevice scipy
 # Ubuntu / Debian 需要系統套件：
 sudo apt install libportaudio2
 
-# 確認 CLI 可執行
+# 確認 CLI 可執行（此 CLI 為團隊私有 repo 工具，未包含在本公開發佈版，下列為原始指令供規格參考）
 PYTHONPATH=scripts python3 -m training.record --help
 ```
 
@@ -91,6 +91,7 @@ PYTHONPATH=scripts python3 -m training.record --help
 ### 3.1 基本：走完全部 5 字
 
 ```bash
+# 此 CLI 為團隊私有 repo 工具，未包含在本公開發佈版，下列為原始指令供規格參考
 PYTHONPATH=scripts python3 -m training.record \
     --speaker s1 \
     --output data/recordings
@@ -115,6 +116,7 @@ CLI 會依序帶你走 **GRASP → RELEASE → POINT → STOP → DEMO**，每�
 ### 3.2 一次只錄一字（例如要補錄某字）
 
 ```bash
+# 此 CLI 為團隊私有 repo 工具，未包含在本公開發佈版，下列為原始指令供規格參考
 PYTHONPATH=scripts python3 -m training.record \
     --speaker s1 --output data/recordings --word GRASP
 ```
@@ -124,6 +126,7 @@ PYTHONPATH=scripts python3 -m training.record \
 **任何一天收工前**錄一次 60 秒（錄音環境保持靜止，避免說話、打字、吹氣）：
 
 ```bash
+# 此 CLI 為團隊私有 repo 工具，未包含在本公開發佈版，下列為原始指令供規格參考
 PYTHONPATH=scripts python3 -m training.record \
     --speaker s1 --output data/recordings \
     --silence --silence-duration 60
