@@ -7,6 +7,8 @@
 VoiceMotion 是 MakeNTU 2026（台大電機 36 小時創客松）強茂企業獎的首獎作品：在強茂 PM32F407 主控板上跑 **KWS**（Keyword Spotting，關鍵詞辨識——只聽特定命令詞的輕量語音辨識），聽懂命令後驅動 5 顆空心杯馬達，拉動腱繩式靈巧手做出對應動作。
 
 > 📌 **本 repo 是公開發佈版**：只包含隊伍自寫的 firmware、ML pipeline、測試與設計文件。強茂（Panjit/Metawells）原廠 datasheet、EVB 電路圖、sample firmware 與 DFP pack 皆為原廠版權物，**不在本 repo 內**，需向強茂窗口索取。語音訓練資料（隊員錄音）屬個人資料，亦不隨 repo 發佈——錄音規格與收集方法見 [`docs/07_team/recording_guide.md`](./docs/07_team/recording_guide.md)。
+>
+> 👥 **Authorship**：本 repo 由我（[@aericheng](https://github.com/aericheng)）賽後單人整理上傳，commit 歸屬**不代表**團隊實際分工。我負責的部分是 `src/ml/` 的 KWS pipeline（資料收集工具、DS-CNN 訓練、INT8 量化、即時推論）與相關文件；`src/controller/` 韌體與靈巧手硬體由隊友開發，原始逐人開發歷史在團隊 private repo。
 
 ---
 
