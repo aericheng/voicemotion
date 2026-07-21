@@ -7,11 +7,12 @@
 ```
 src/
 ├── README.md                ← 本檔
-├── controller/              ← PM32F407 主控 firmware (Cortex-M4 @168 MHz)
-│   └── (placeholder)
-└── driver/                  ← PM30225V-0401 自製 firmware (Cortex-M0 @64 MHz)
-    └── (placeholder)
+├── controller/               ← PM32F407 主控 firmware (Cortex-M4 @168 MHz)
+├── driver/                   ← PM30225V-0401 客製 firmware (Cortex-M0 @64 MHz)
+└── ml/                       ← KWS 訓練 pipeline (Docker + TensorFlow)
 ```
+
+（完整分層見根目錄 [`README.md`](../README.md) 「4. Repo 結構」，或各子目錄自己的 README.md）
 
 ## 建議的 driver/ 起手式
 

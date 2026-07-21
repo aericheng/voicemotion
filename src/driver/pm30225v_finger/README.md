@@ -37,7 +37,7 @@ One PM30225V KXB EVB per finger. Repeat for each of the 5 boards:
 
 ### 1. Copy the two encoder files into the vendor project
 
-★ 2026-04-25 更新：For KXB EVB, copy into the **standalone Q_Example** folder (ADC channels match KXB wiring). Main-pack V_Sample / Q_Sample trigger UVP fault on KXB — see `docs/04_vendor_pack/packs_audit.md` §3.
+★ 2026-04-25 更新：For KXB EVB, copy into the **standalone Q_Example** folder (ADC channels match KXB wiring). Main-pack V_Sample / Q_Sample trigger UVP fault on KXB — see `docs/04_vendor_pack/packs_audit.md` §3 (internal team doc, not published in this public repo).
 
 ```
 PM30225V-0401/PM30225V pack包和例程/PM30225Q_0405B_2R_Example/APP/C/
@@ -77,7 +77,8 @@ REG_USART1_CR1 = REG_USART_CR1_UE_Msk | REG_USART_CR1_TE_Msk;
 (datasheet §pin-mux, and the KXB schematic lists PA0 as the UART1_TX
 alternate function on QFN pin 29; SDD §9 UART table routes the same
 pin to PM32F407 UART4_RX). The matching header pad on the KXB EVB
-silk is `P1 Pin3` ("UART1_TX", per `docs/02_pm30225/kxb_evb_schematic.md`).
+silk is `P1 Pin3` ("UART1_TX", per `docs/02_pm30225/kxb_evb_schematic.md`
+— vendor EVB schematic, not published in this public repo).
 
 > **⚠ PA0 conflicts.** On PM30225V, PA0 also carries `Hall_A`,
 > `AD_CH5`, `CMP1_P1`, and `PGA1_PB2`. The default vendor sample uses

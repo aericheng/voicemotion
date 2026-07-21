@@ -87,8 +87,10 @@ For PM32F407 main-controller debugging:
 JLinkExe -CommanderScript scripts/jlink_probe_pm32f407.jlink
 ```
 
-For PM30225V driver-board debugging (after the toolchain extraction step
-in `CLAUDE.md §5`):
+For PM30225V driver-board debugging (after the vendor pack extraction step
+described in root `README.md` §5B / `docs/05_toolchain/external_deps.md` —
+`CLAUDE.md`, referenced here originally, is an internal dev note not
+included in this public repo):
 
 ```bash
 JLinkExe -CommanderScript scripts/jlink_probe.jlink \

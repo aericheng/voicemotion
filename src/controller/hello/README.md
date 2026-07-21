@@ -3,7 +3,7 @@
 Minimum viable firmware to prove the full toolchain works end-to-end:
 
 - `arm-none-eabi-gcc 15.2.Rel1` compiles our C against vendor CMSIS headers
-- `startup_pm32f407.S` (from branch [`m0e-startup-ld`](https://github.com/arete-sleep-404/makentu-2026-panjit/tree/m0e-startup-ld)) hands control to `main`
+- `startup_pm32f407.S` (from branch `m0e-startup-ld`, merged into main; that branch lived on the original private team repo, not published here) hands control to `main`
 - `pm32f407.ld` places code / data in the right memory regions
 - `pyocd flash` via J-Link writes the image to a PM32F407 EVB
 - USART1 prints `hello panjit` and blue LED D48 blinks every ~500 ms
@@ -22,7 +22,7 @@ Once this works, every subsequent milestone (I²S DMA, MFCC, KWS, PWM) has a kno
 
 `make all` has been working since PR #44 merged. The `m0e-startup-ld` branch on origin is kept as historical reference but will be pruned in a future cleanup.
 
-## Pinout (verified against `docs/03_pm32f407/m4_evb_sheet10_hmi.md`)
+## Pinout (verified against the vendor EVB schematic sheet 10 / HMI — `docs/03_pm32f407/m4_evb_sheet10_hmi.md`, not published in this public repo)
 
 - **PC3** — blue LED `D48`, direct drive through R18 = 1 kΩ. GPIO output.
 - **PA9** — USART1_TX, AF7, 115200 8N1. Routed through the EVB's USB-UART bridge.
@@ -69,7 +69,7 @@ Blue LED D48 toggles at ~1 Hz.
 |---|---|
 | `arm-none-eabi-gcc: command not found` | Run `source /etc/profile.d/arm-gnu-toolchain.sh` or start a fresh shell |
 | `Error: startup_pm32f407.S missing` | Should not happen on current main (PR #44 landed). If you're on an older branch, `git checkout main -- src/controller/hello/startup_pm32f407.S src/controller/hello/pm32f407.ld` |
-| `Error: vendor extraction missing` | See CLAUDE.md §5 — unzip the 4 vendor packs under `vendor/` |
+| `Error: vendor extraction missing` | Extract the 強茂 (Panjit/Metawells) vendor packs under `vendor/` — see root `README.md` §5B and `docs/05_toolchain/external_deps.md` (CLAUDE.md, referenced here originally, is an internal dev note not included in this public repo) |
 | LED doesn't blink | PC3 pin verified? Hit reset on the EVB? |
 | No UART output | USB-UART bridge driver on host OK? Baud 115200? Correct COM port? J7 jumper for USART1 routing set? |
 | UART garbage | Clock not actually at HSI 16 MHz? Check with scope on PA9; baud rate error is ~0.16 % at 115200 |
