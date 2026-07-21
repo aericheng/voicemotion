@@ -2,7 +2,7 @@
 
 > **目標**：5 個關鍵字 × 5 人 × 50 次 + 背景靜音 ≈ **1 750 份 WAV**
 > **Deadline**：**2026-04-21**（每人每天約 60–80 份，4 天做完）
-> **工具**：`scripts/training/record.py`（見 `proposals/proposal_A_VoiceMotion.md` §6、issue #4）
+> **工具**：互動式錄音 CLI（`training.record` + `record_lib`）為隊內開發，位於團隊 private repo，**未包含在本公開發佈版**；下文保留完整操作規格供對照（檔名慣例、每人份數、環境噪音收集方式等），公開版讀者請參考本文件的規格自行錄製或改寫等效腳本。
 
 ---
 
@@ -265,8 +265,7 @@ done
 ---
 
 **相關文件**
-- CLI 源碼：`scripts/training/record.py`
-- 純邏輯庫（測試覆蓋）：`scripts/training/record_lib.py`
+- CLI 源碼：`training.record` / `record_lib`（隊內開發，位於團隊 private repo，未包含在本公開發佈版；上述章節保留操作規格供公開版讀者參考）
 - 提案書：`proposals/proposal_A_VoiceMotion.md` §6
 - 類別對齊契約：`src/controller/logic/confidence.h` KWS_IDX_*
-- Issue：[#4](https://github.com/arete-sleep-404/makentu-2026-panjit/issues/4)（已關，此文件是落地 SOP）
+- （原始討論在團隊 private repo issue，已關；此文件是落地 SOP）
