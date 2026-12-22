@@ -15,7 +15,8 @@ build_ds_cnn(n_ds_blocks=2)  → ~4,300 params, ~2.0 M MACC                  (au
 
 Note: channels reduced 64→32 (2026-05-04, Option A) to drop MACC from 10.66M → 3.28M
 and PM32F407 latency from 169.6 ms → 69.7 ms. See docs/06_firmware/kws_benchmarks.md
-for the full benchmark log; row #2 has the measured numbers above.
+for the full benchmark log; row #2 has the numbers above (the latency is a cloud
+estimate, not measured on the board).
 """
 from __future__ import annotations
 
