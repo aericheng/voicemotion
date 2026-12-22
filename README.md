@@ -36,9 +36,10 @@ VoiceMotion 是 MakeNTU 2026（台大電機 36 小時創客松）強茂企業獎
 | 指標 | 數字 | 來源 |
 |---|---|---|
 | 量化後辨識準確率 | **99.33%**（test set） | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) §2 |
-| 單次推理時間 | **69.7 ms**（PM32F407 @ 168 MHz） | 同上 |
-| 模型足跡 | Flash 35 KiB / RAM 32 KiB（int8 量化） | 同上 |
-| MCU 資源占用 | RAM 16.7%、Flash 3.4%、CPU 27.9%（4 Hz 推理） | 同上 |
+| 單次推理時間（雲端估算） | **69.7 ms**：ST Edge AI Developer Cloud 在 NUCLEO-G474RE 量到 68.9 ms，依時脈比 170/168 換算到 PM32F407；不是板上實測 | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) §2 |
+| 單次推理時間（PM32F407 板上） | TFLM reference kernels 實測 3666 ms（`-Os`）／2515 ms、2453 ms（`-O2`），未達 500 ms 目標；改用 CMSIS-NN 後，程式註解記載推理節奏約 150–200 ms | [`docs/06_firmware/phase_8_verification_plan.md`](./docs/06_firmware/phase_8_verification_plan.md) H4；[`src/controller/kws_demo/main.c`](./src/controller/kws_demo/main.c) 註解 |
+| 模型足跡 | Flash 35 KiB / RAM 32 KiB（int8 量化） | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) §2 |
+| MCU 資源占用 | RAM 16.7%、Flash 3.4%；CPU 27.9%（4 Hz 推理）是以 69.7 ms 估算值 ÷ 250 ms 推得，不是板上實測 | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) §2 |
 | 上機驗收 | 5 個命令詞 keyword detection 全數命中（functional pass） | [`docs/06_firmware/phase_8_verification_plan.md`](./docs/06_firmware/phase_8_verification_plan.md) |
 
 ## 3. 硬體
