@@ -184,7 +184,7 @@ KWS 推理需要在 PM32F407 上 ≤ 100 ms 完成（per `kws_benchmarks.md` §6
 **後果**
 
 - 架構簡單，容易 debug
-- 整個推理鏈（MFCC + 推理）在主迴圈執行，期間 LCD 等任務會暫停 ~75 ms（5ms MFCC + 70ms TFLM）；
+- 整個推理鏈（MFCC + 推理）在主迴圈執行，期間 LCD 等任務會暫停 ~75 ms（5ms MFCC + 70ms TFLM，皆為估算，非板上實測）；
   100ms LCD tick 最遲被推遲到 175 ms，視覺上短暫卡頓但可接受。詳見 system_resource_budget.md §3 並發時序。
 - 若日後需要多工，可以在 super loop 內加計時器 tick，不需要換架構
 

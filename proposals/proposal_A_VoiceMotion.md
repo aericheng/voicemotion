@@ -4,7 +4,7 @@
 > 評分預估：**94 / 100**
 > **前提**：需比賽前完成 GCC toolchain 設定 + KWS 模型訓練 + 自備 3.5mm 電容式麥克風
 >
-> ⚠️ **Numbers in this proposal reflect design intent at v3.0 (pre-implementation).** 實際 measured 數字（test acc 99.33% / KWS 推理 69.7 ms（雲端估算，非板上實測）/ model 20 KB / 處理鏈 ~75 ms）以 [`docs/06_firmware/kws_benchmarks.md`](../docs/06_firmware/kws_benchmarks.md) 與 [`docs/06_firmware/SDD_VoiceMotion.md`](../docs/06_firmware/SDD_VoiceMotion.md) §9.3 為準。
+> ⚠️ **Numbers in this proposal reflect design intent at v3.0 (pre-implementation).** 實作後的數字（test acc 99.33% / KWS 推理 69.7 ms（雲端估算，非板上實測）/ model 20 KB / 處理鏈 ~75 ms（由上述估算推得））以 [`docs/06_firmware/kws_benchmarks.md`](../docs/06_firmware/kws_benchmarks.md) 與 [`docs/06_firmware/SDD_VoiceMotion.md`](../docs/06_firmware/SDD_VoiceMotion.md) §9.3 為準。
 >
 > ⚠️ **Pin assignments superseded (2026-05-09)**：本 proposal 內所有 PA0/SW1 PTT、TIM1 PE9-14 PWM 的 pin 號是設計階段預判，**已被隊伍接線版本** [`docs/06_firmware/wiring_master_to_slaves.md`](../docs/06_firmware/wiring_master_to_slaves.md) **覆蓋為**：
 > - PTT 從 SW1/PA0 遷到 SW3/PC13（PA0 衝突 PWM 5）

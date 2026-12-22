@@ -163,7 +163,7 @@ PM32F407 budget consumption:
 
 Cycles/MACC ratio: 3.57   (v0.1: 2.67; baseline: 2.33)
   → Smaller model has higher per-MACC overhead (layer setup, less SIMD utilisation)
-  → Latency 69.7 ms vs predicted 49 ms (+42%) explained by this ratio degradation
+  → Latency 69.7 ms (cloud estimate) vs predicted 49 ms (+42%) explained by this ratio degradation
   → Still well within budget; no further action needed
 ```
 

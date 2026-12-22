@@ -463,7 +463,7 @@ int main(void) {
         }
 
         /* 4. 每 100 ms：LCD 節能計數刷新
-         *    注意：步驟 2 的 KWS 推論會阻塞 main loop ~70 ms，
+         *    注意：步驟 2 的 KWS 推論會阻塞 main loop ~70 ms（雲端估算），
          *    這個 tick 因此會被推遲一次（最遲 ~170 ms）。視覺上無感，可接受。
          *    若要完全消除抖動，把 KWS 推論放低優先 RTOS task 即可。
          */
