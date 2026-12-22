@@ -191,7 +191,7 @@ Master 永遠不透過 UART 發指令給 Slave，UART 只接收 Slave 回來的�
 | MFCC 浮點中間暫存 | 4 KB | 在 MFCC 函數內（stack）| FFT 暫存 |
 | MFCC int8 特徵輸出 | 2 KB | `g_mfcc_features[40*49]` (int8_t) | 送入 TFLM |
 | TFLM interpreter context | 4 KB | `g_tflm_ctx[]` | 靜態分配 |
-| Tensor arena（激活層）| **32 KB** | `g_tensor_arena[32768]` | TFLM 運算記憶體（Option A 實測 31.98 KiB）|
+| Tensor arena（激活層）| **32 KB** | `g_tensor_arena[32768]` | TFLM 運算記憶體（Option A 雲端報告值 31.98 KiB，非板上實測）|
 | 主程式 stack | 8 KB | linker script | |
 | BSP globals + LCD framebuf | ~25 KB | 各 BSP 模組 | |
 | **合計** | **~108 KB / 192 KB** | **剩餘 84 KB** | |

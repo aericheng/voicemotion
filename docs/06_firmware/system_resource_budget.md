@@ -30,7 +30,7 @@ PM32F407 SRAM = **192 KB**（CCM 64 KB 額外另算）
 
 | 模組 | RAM (KiB) | 說明 |
 |---|---|---|
-| TFLM tensor arena (KWS activations) | **32.0** | 從 ST Edge AI DC 報告，已實測 |
+| TFLM tensor arena (KWS activations) | **32.0** | 從 ST Edge AI DC 報告（雲端報告值，非板上實測） |
 | 1-sec audio 滑動窗（int16 × 16k） | **32.0** | 可改存 MFCC ring 縮到 ~4 KB |
 | 8 顆馬達 PID 狀態 + 編碼器快取 | 2.0 | 256 B × 8 |
 | MFCC scratch (FFT-512 + mel + DCT) | 6.0 | float32 暫存 |
