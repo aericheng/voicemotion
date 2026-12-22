@@ -112,7 +112,7 @@ KWS 推理需要在 PM32F407 上 ≤ 100 ms 完成（per `kws_benchmarks.md` §6
 
 | 方案 | Flash | 推理時間 | 備注 |
 |---|---|---|---|
-| **DS-CNN int8 + TFLM + CMSIS-NN** | ~45 KB | 69.7 ms (測) | ✅ 選用 — 詳見 `kws_benchmarks.md` #2 |
+| **DS-CNN int8 + TFLM + CMSIS-NN** | ~45 KB | 69.7 ms（雲端估算，非板上實測） | ✅ 選用 — 詳見 `kws_benchmarks.md` #2 |
 | Whisper Tiny | > 40 MB | 數秒 | ❌ 需要 NPU |
 | 傳統 MFCC + SVM | < 5 KB | < 1 ms | ❌ 準確率低（<80%）|
 | Edge Impulse EON Compiler | ~25 KB（無 TFLM overhead）| < 5 ms | ✅ 備案 |

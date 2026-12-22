@@ -65,7 +65,7 @@ __attribute__((section(".ccmram"))) static uint8_t kws_arena[32 * 1024];
 |---|---|---|---|---|
 | A. I²S DMA ISR | ~5 µs | 50 Hz (frame) | **0.03%** | 硬體做大頭 |
 | **B. MFCC frame** | **~5 ms** ⚠️ | 50 Hz | **25%** | 待實測 |
-| **C. KWS inference** | **69.7 ms** | 4 Hz | **27.9%** | 已實測 |
+| **C. KWS inference** | **69.7 ms** | 4 Hz | **27.9%** | 雲端估算，非板上實測 |
 | **D. Motor PID × 8** | ~120 µs ⚠️ | 1 kHz | **12%** | 待實測 |
 | E. 編碼器 SPI 讀取 | 計入 D | — | — | 含在 D |
 | F. UI + state machine | <100 µs | 10 Hz | <0.1% | 可忽略 |
@@ -130,7 +130,7 @@ PM32F407 Flash = **1024 KiB**
 |---|---|---|---|
 | **MFCC 單幀耗時** | 5 ms | 若 10 ms → MFCC 占 50% CPU，總 95% | TIM5 timestamp 包住 `arm_mfcc_f32()` 1000 次取中位數 |
 | **8 馬達 PID 全週期耗時** | 120 µs | 若 SPI 序列化 → 250 µs，馬達 25% CPU | TIM5 timestamp 包住 ISR 內容 |
-| **TFLM 是否走 CMSIS-NN backend** | 是（69.7 ms 已測） | 若沒走 → reference kernel 慢 5-15× | 看 build log 或反組譯 `Conv2D` 符號 |
+| **TFLM 是否走 CMSIS-NN backend** | 69.7 ms 是雲端估算，不能據此確認；板上量測與改用 CMSIS-NN 的經過見 `README.md` 與 `phase_8_verification_plan.md` H4 | 若沒走 → reference kernel 慢 5-15× | 看 build log 或反組譯 `Conv2D` 符號 |
 
 ---
 
