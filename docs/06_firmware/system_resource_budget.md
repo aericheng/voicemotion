@@ -6,7 +6,7 @@
 > 本文件記錄各模組的預算估算、並發衝突分析、設計原則與必須實測的數字。
 >
 > **建立日期**：2026-05-04
-> **基於**：KWS v0.2（DS-CNN 32ch, 4 blocks, 6-class），實測 latency 69.7 ms / inference @ PM32F407
+> **基於**：KWS v0.2（DS-CNN 32ch, 4 blocks, 6-class），latency 69.7 ms / inference @ PM32F407（雲端估算，非板上實測）
 > **參考**：`docs/06_firmware/kws_benchmarks.md` §3 #2
 
 ---

@@ -170,7 +170,7 @@ KWS 推理需要在 PM32F407 上 ≤ 100 ms 完成（per `kws_benchmarks.md` §6
 |---|---|---|
 | 音訊 DMA ISR | 每 8ms（128 samples）| < 5 µs（僅設 flag）|
 | MFCC 計算 | SW1 放開後一次 | ~5 ms（估算，TBD per system_resource_budget.md §5）|
-| TFLM 推理 | MFCC 後一次 | ~70 ms（Option A 實測，kws_benchmarks.md #2）|
+| TFLM 推理 | MFCC 後一次 | ~70 ms（Option A 雲端估算，非板上實測，kws_benchmarks.md #2）|
 | LCD 刷新 | 每 100 ms | ~5 ms |
 | UART 遙測輪詢 | 主迴圈 | < 1 ms |
 | SW1 狀態讀取 | 主迴圈（或 EXTI）| < 0.1 µs |

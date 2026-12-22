@@ -351,7 +351,7 @@ void kws_engine_init(void);
 /*
  * 輸入：MFCC int8 特徵陣列（40×49）
  * 輸出：分類結果（label + confidence）
- * 執行時間：~70 ms（Option A 實測，含 TFLM invoke；見 docs/06_firmware/kws_benchmarks.md #2）
+ * 執行時間：~70 ms（Option A 雲端估算，非板上實測，含 TFLM invoke；見 docs/06_firmware/kws_benchmarks.md #2）
  */
 kws_result_t kws_engine_run(const int8_t *mfcc_features);
 ```
@@ -440,7 +440,7 @@ int main(void) {
             int8_t features[40 * 49];
             mfcc_compute(pcm, features);           /* ~5 ms estimated, TBD per system_resource_budget.md §5 */
 
-            kws_result_t r = kws_engine_run(features); /* 69.7 ms measured (Option A, kws_benchmarks.md #2) */
+            kws_result_t r = kws_engine_run(features); /* 69.7 ms：雲端估算，非板上實測（Option A, kws_benchmarks.md #2） */
 
             if (r.confidence > 0.85f &&
                 r.label != KWS_LABEL_SILENCE &&
