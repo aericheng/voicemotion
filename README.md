@@ -8,7 +8,7 @@ VoiceMotion 是 MakeNTU 2026（台大電機 36 小時創客松）強茂企業獎
 
 > 📌 **本 repo 是公開發佈版**：只包含隊伍自寫的 firmware、ML pipeline、測試與設計文件。強茂（Panjit/Metawells）原廠 datasheet、EVB 電路圖、sample firmware 與 DFP pack 皆為原廠版權物，**不在本 repo 內**，需向強茂窗口索取。語音訓練資料（隊員錄音）屬個人資料，亦不隨 repo 發佈——錄音規格與收集方法見 [`docs/07_team/recording_guide.md`](./docs/07_team/recording_guide.md)。
 >
-> 👥 **Authorship**：本 repo 由我（[@aericheng](https://github.com/aericheng)）賽後單人整理上傳，commit 歸屬**不代表**團隊實際分工。我負責的部分是 `src/ml/` 的 KWS pipeline（資料收集工具、DS-CNN 訓練、INT8 量化、即時推論）與相關文件；`src/controller/` 韌體與靈巧手硬體由隊友開發，原始逐人開發歷史在團隊 private repo。
+> 👥 **Authorship**：本 repo 由我（[@aericheng](https://github.com/aericheng)）賽後單人整理上傳，commit 歸屬**不代表**團隊實際分工。我負責語音模型的第一版 **v0.2**（賽前完成）與它的訓練／資料流程：錄音與 Whisper 自動標註工具、DS-CNN 訓練、INT8 量化、電腦端即時推論，以及相關文件。賽前隊友重新訓練了 v0.8；比賽現場上場的 **v0.11** 是隊友加入現場錄音重新訓練的，`src/ml/models/` 內附的就是 v0.11。`src/ml/scripts/` 裡處理現場錄音的腳本（`slice_venue_silence.py`、`whisper_verify_silence.py`、`whisper_label_venue_record.py`、`add_venue_keywords.py`、`eval_v08_quick.py`、`eval_v10_3way.py`）也是隊友寫的。`src/controller/` 韌體由團隊共同開發，靈巧手機構與馬達校正由隊友負責。原始逐人開發歷史在團隊 private repo。
 
 ---
 
@@ -35,12 +35,14 @@ VoiceMotion 是 MakeNTU 2026（台大電機 36 小時創客松）強茂企業獎
 
 | 指標 | 數字 | 來源 |
 |---|---|---|
-| 量化後辨識準確率 | **99.33%**（test set） | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) §2 |
+| 量化後辨識準確率（v0.2） | **99.33%**（test set；我訓練的賽前版本 v0.2，不是比賽上場的 v0.11） | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) §2 |
 | 單次推理時間（雲端估算） | **69.7 ms**：ST Edge AI Developer Cloud 在 NUCLEO-G474RE 量到 68.9 ms，依時脈比 170/168 換算到 PM32F407；不是板上實測 | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) §2 |
 | 單次推理時間（PM32F407 板上） | TFLM reference kernels 實測 3666 ms（`-Os`）／2515 ms、2453 ms（`-O2`），未達 500 ms 目標；改用 CMSIS-NN 後，程式註解記載推理節奏約 150–200 ms | [`docs/06_firmware/phase_8_verification_plan.md`](./docs/06_firmware/phase_8_verification_plan.md) H4；[`src/controller/kws_demo/main.c`](./src/controller/kws_demo/main.c) 註解 |
 | 模型足跡 | Flash 35 KiB / RAM 32 KiB（int8 量化） | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) §2 |
 | MCU 資源占用 | RAM 16.7%、Flash 3.4%；CPU 27.9%（4 Hz 推理）是以 69.7 ms 估算值 ÷ 250 ms 推得，不是板上實測 | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) §2 |
 | 上機驗收 | 5 個命令詞 keyword detection 全數命中（functional pass） | [`docs/06_firmware/phase_8_verification_plan.md`](./docs/06_firmware/phase_8_verification_plan.md) |
+
+> 表中 99.33%、69.7 ms、模型足跡與 MCU 資源占用都是 **v0.2**（我訓練的賽前版本）的數字，出處是 `kws_benchmarks.md` §2；repo 內附、比賽上場的 v0.11 是隊友重訓的版本，這幾項不是對 v0.11 量的。板上推理時間與上機驗收是團隊韌體上的量測。
 
 ## 3. 硬體
 
@@ -84,7 +86,7 @@ make pipeline     # 訓練 + 評估 + 量化 + 匯出（GPU ~5 min / CPU ~30 min
 python scripts/demo_mic.py   # 對著電腦麥克風喊命令詞，即時看辨識結果
 ```
 
-> 訓練資料不隨 repo 發佈，要先照 [`docs/07_team/recording_guide.md`](./docs/07_team/recording_guide.md) 自己錄。已訓練好的模型在 `src/ml/models/`，`demo_mic.py` / `demo_predict.py` 可直接用，不用重訓。
+> 訓練資料不隨 repo 發佈，要先照 [`docs/07_team/recording_guide.md`](./docs/07_team/recording_guide.md) 自己錄。已訓練好的模型在 `src/ml/models/`（隊友以現場錄音重訓的 v0.11，也就是比賽上場的版本），`demo_mic.py` / `demo_predict.py` 可直接用，不用重訓。
 
 ### B. 想燒進開發板
 
@@ -108,7 +110,7 @@ make flash-jlink  # J-Link SWD 燒錄
 |---|---|
 | 架構為什麼這樣設計（7 條決策紀錄） | [`docs/06_firmware/ADR.md`](./docs/06_firmware/ADR.md) |
 | 完整軟體設計（模組 / 腳位 / 狀態機 / 記憶體） | [`docs/06_firmware/SDD_VoiceMotion.md`](./docs/06_firmware/SDD_VoiceMotion.md) |
-| 模型效能演進與瘦身過程 | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) |
+| 模型效能演進與瘦身過程（記錄到 v0.2；v0.8／v0.11 的重訓紀錄在團隊 private repo） | [`docs/06_firmware/kws_benchmarks.md`](./docs/06_firmware/kws_benchmarks.md) |
 | CPU / RAM / Flash 全系統預算 | [`docs/06_firmware/system_resource_budget.md`](./docs/06_firmware/system_resource_budget.md) |
 | 靈巧手機構 + 全系統配線設計 | [`docs/06_firmware/orca_hand_system_design.md`](./docs/06_firmware/orca_hand_system_design.md) |
 | 原廠 BSP 的 9 大踩坑（audio path 除錯必讀） | [`docs/06_firmware/vendor_bsp_pitfalls.md`](./docs/06_firmware/vendor_bsp_pitfalls.md) |
@@ -118,8 +120,7 @@ make flash-jlink  # J-Link SWD 燒錄
 ## 7. 比賽資訊
 
 - **賽事**：MakeNTU 2026（台大電機創客松，36 小時），強茂集團企業獎——主題「驅動 AI，感知未來」
-- **成績**：**第一名（首獎，NT$50,000）**（獎金與評分權重來源：強茂企業獎賽事說明）
-- **評分權重**：技術創新 40% / 實用性 30% / 完整性 20% / 展示 10%
+- **成績**：**第一名（首獎）**
 
 ## 8. License & 版權注意
 
